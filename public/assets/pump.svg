@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0891b2"/><stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="casing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="550" cy="90" r="120" fill="#ffffff" opacity="0.1"/>
+  <circle cx="80" cy="340" r="130" fill="#083344" opacity="0.18"/>
+  <!-- base -->
+  <rect x="160" y="310" width="320" height="24" rx="6" fill="#164e63"/>
+  <!-- volute casing -->
+  <circle cx="260" cy="230" r="80" fill="url(#casing)"/>
+  <circle cx="260" cy="230" r="52" fill="#0c4a6e"/>
+  <circle cx="260" cy="230" r="20" fill="#e0f2fe"/>
+  <g stroke="#7dd3fc" stroke-width="7" stroke-linecap="round">
+    <path d="M260 186v88"/><path d="M216 230h88"/>
+  </g>
+  <!-- outlet pipe up -->
+  <rect x="238" y="110" width="44" height="52" rx="8" fill="#164e63"/>
+  <rect x="226" y="98" width="68" height="20" rx="8" fill="#0e7490"/>
+  <!-- motor -->
+  <rect x="352" y="186" width="150" height="92" rx="16" fill="#334155"/>
+  <g fill="#475569">
+    <rect x="366" y="196" width="122" height="8" rx="4"/>
+    <rect x="366" y="212" width="122" height="8" rx="4"/>
+    <rect x="366" y="228" width="122" height="8" rx="4"/>
+  </g>
+  <rect x="340" y="212" width="16" height="40" rx="4" fill="#1e293b"/>
+  <rect x="380" y="278" width="24" height="32" fill="#1e293b"/>
+  <rect x="450" y="278" width="24" height="32" fill="#1e293b"/>
+  <!-- droplet accent -->
+  <path d="M556 236c0 18 -14 32 -32 32s-32 -14 -32 -32c0 -22 32 -56 32 -56s32 34 32 56z" fill="#ffffff" opacity="0.85"/>
+</svg>

@@ -1,0 +1,52 @@
+:root {
+
+    --shadow-none: none;
+
+    /* Inputs */
+
+    --shadow-xs:
+        0 1px 2px rgba(15,23,42,.05);
+
+    /* Cards */
+
+    --shadow-sm:
+        0 2px 6px rgba(15,23,42,.06);
+
+    --shadow-md:
+        0 10px 28px -8px rgba(15,23,42,.18);
+
+    /* Dialogs */
+
+    --shadow-lg:
+        0 18px 40px -12px rgba(15,23,42,.24);
+
+    /* Hover */
+
+    --shadow-hover:
+        0 8px 16px -4px rgba(15,23,42,.10),
+        0 24px 48px -8px rgba(15,23,42,.24);
+}
+
+.dark {
+
+    --shadow-xs:
+        0 1px 3px rgba(0,0,0,.35),
+        0 0 0 1px rgba(255,255,255,.03);
+
+    --shadow-sm:
+        0 4px 12px rgba(0,0,0,.40),
+        0 0 0 1px rgba(255,255,255,.04);
+
+    --shadow-md:
+        0 12px 32px rgba(0,0,0,.50),
+        0 0 0 1px rgba(255,255,255,.05);
+
+    --shadow-lg:
+        0 24px 50px rgba(0,0,0,.60),
+        0 0 0 1px rgba(255,255,255,.06);
+
+    --shadow-hover:
+        0 8px 20px -4px rgba(0,0,0,.55),
+        0 24px 50px -6px rgba(0,0,0,.75),
+        0 0 0 1px rgba(255,255,255,.10);
+}

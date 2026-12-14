@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="540" cy="70" r="120" fill="#ffffff" opacity="0.08"/>
+  <circle cx="90" cy="330" r="150" fill="#0b1e4b" opacity="0.12"/>
+  <!-- rooftop unit -->
+  <rect x="140" y="140" width="360" height="160" rx="14" fill="url(#body)"/>
+  <rect x="140" y="140" width="360" height="34" rx="14" fill="#94a3b8"/>
+  <rect x="140" y="160" width="360" height="14" fill="#94a3b8"/>
+  <!-- fan grille -->
+  <circle cx="250" cy="230" r="52" fill="#1e293b"/>
+  <circle cx="250" cy="230" r="46" fill="#334155"/>
+  <g stroke="#94a3b8" stroke-width="5" stroke-linecap="round">
+    <path d="M250 192v76"/><path d="M212 230h76"/>
+    <path d="M223 203l54 54"/><path d="M277 203l-54 54"/>
+  </g>
+  <circle cx="250" cy="230" r="12" fill="#e2e8f0"/>
+  <!-- vents -->
+  <g fill="#64748b">
+    <rect x="340" y="196" width="120" height="8" rx="4"/>
+    <rect x="340" y="214" width="120" height="8" rx="4"/>
+    <rect x="340" y="232" width="120" height="8" rx="4"/>
+    <rect x="340" y="250" width="120" height="8" rx="4"/>
+  </g>
+  <rect x="340" y="272" width="52" height="14" rx="7" fill="#22c55e"/>
+  <!-- feet -->
+  <rect x="170" y="300" width="30" height="18" rx="4" fill="#475569"/>
+  <rect x="440" y="300" width="30" height="18" rx="4" fill="#475569"/>
+  <!-- snowflake accent -->
+  <g stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.85" transform="translate(552,300)">
+    <path d="M0 -34v68"/><path d="M-30 -17l60 34"/><path d="M-30 17l60 -34"/>
+  </g>
+</svg>

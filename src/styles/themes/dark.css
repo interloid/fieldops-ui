@@ -1,0 +1,49 @@
+.dark {
+    color-scheme: dark;
+
+    /* Main background */
+    --background: #151718;
+
+    /* Floating Surfaces */
+    --surface: #1e2022;
+    --surface-secondary: #26292b;
+    --surface-muted: #222527;
+    --surface-hover: #2e3235;
+    --surface-container: #2a2e30;
+    --surface-th: #1e2022;
+    --surface-tr: #2b3033;
+
+    /* Form Fields */
+    --field: #222527;
+    --field-border: rgba(255, 255, 255, 0.05);
+
+    /* Sidebar — neutral greyish dark */
+    --sidebar: #0a4d56;
+    --sidebar-dark: #053035;
+
+    /* Text Colors */
+    --text-primary: #ecedee;
+    --text-secondary: #9ba1a6;
+    --text-muted: #687076;
+
+    /* Soft Subtle Borders (minimal line contrast for floating effect) */
+    --border: rgba(255, 255, 255, 0.06);
+    --border-subtle: rgba(255, 255, 255, 0.03);
+    --border-primary: rgba(255, 255, 255, 0.08);
+
+    /* Brand Soft Glow */
+    --primary-soft: rgba(20, 184, 184, 0.12);
+
+    /* Status */
+    --success: #34d399;
+    --warning: #fbbf24;
+    --danger: #f87171;
+    --info: #38bdf8;
+
+    /* Chart Colors */
+    --chart-open: #38bdf8;
+    --chart-progress: #fbbf24;
+    --chart-completed: #34d399;
+    --chart-overdue: #f87171;
+    --chart-critical: #c084fc;
+}

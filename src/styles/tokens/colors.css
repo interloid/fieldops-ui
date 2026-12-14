@@ -1,4 +1,51 @@
 :root {
-    --primary: #3498db;
-    --background : #f5f5f5
+    color-scheme: light;
+
+    /* Brand */
+    --primary: #138581;
+    --primary-hover: #125f5c;
+    --primary-light: #139c9c;
+    --primary-soft: rgba(0, 151, 151, 0.08);
+
+    /* Layout */
+    --background: #f8f9fa;
+    --surface: #ffffff;
+    --surface-secondary: #f1f3f5;
+    --surface-muted: #f8fafc;
+    --surface-hover: #f1f3f5;
+    --surface-container: #f1f3f5;
+    --surface-th: #ffffff;
+    --surface-tr: #f1f3f5;
+
+    /* Form fields */
+    --field: #f8f9fb;
+    --field-border: rgba(15, 23, 42, 0.08);
+
+    /* Sidebar */
+    --sidebar: #0a4d56;
+    --sidebar-dark: #053035;
+
+    /* Text */
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+
+    /* Status */
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+
+    /* Chart colors */
+    --chart-open: #3b82f6;
+    --chart-progress: #f59e0b;
+    --chart-completed: #22c55e;
+    --chart-overdue: #ef4444;
+    --chart-critical: #a855f7;
+
+    /* Border */
+    --border: rgba(15, 23, 42, 0.12);
+    --border-subtle: rgba(15, 23, 42, 0.07);
+    --border-primary: rgb(210, 210, 210);
+    --sidebar-collapse-bg: black;
 }

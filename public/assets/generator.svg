@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ef4444"/>
+    </linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="110" cy="90" r="110" fill="#ffffff" opacity="0.1"/>
+  <circle cx="560" cy="330" r="140" fill="#7c2d12" opacity="0.18"/>
+  <!-- canopy -->
+  <rect x="140" y="150" width="360" height="150" rx="14" fill="url(#shell)"/>
+  <rect x="140" y="150" width="360" height="30" rx="14" fill="#b45309"/>
+  <rect x="140" y="168" width="360" height="12" fill="#b45309"/>
+  <!-- louvres -->
+  <g fill="#92400e" opacity="0.8">
+    <rect x="164" y="200" width="90" height="10" rx="5"/>
+    <rect x="164" y="220" width="90" height="10" rx="5"/>
+    <rect x="164" y="240" width="90" height="10" rx="5"/>
+    <rect x="164" y="260" width="90" height="10" rx="5"/>
+  </g>
+  <!-- control panel -->
+  <rect x="290" y="196" width="120" height="84" rx="10" fill="#1f2937"/>
+  <rect x="302" y="208" width="96" height="34" rx="6" fill="#0ea5e9" opacity="0.9"/>
+  <circle cx="314" cy="262" r="8" fill="#22c55e"/>
+  <circle cx="340" cy="262" r="8" fill="#ef4444"/>
+  <rect x="360" y="254" width="36" height="16" rx="4" fill="#475569"/>
+  <!-- outlet socket -->
+  <circle cx="452" cy="238" r="24" fill="#1f2937"/>
+  <circle cx="452" cy="238" r="14" fill="#f8fafc"/>
+  <!-- base + feet -->
+  <rect x="130" y="300" width="380" height="20" rx="6" fill="#7c2d12"/>
+  <!-- bolt accent -->
+  <path d="M560 120l-28 56h22l-16 48 44 -62h-24l20 -42z" fill="#ffffff" opacity="0.9"/>
+</svg>
