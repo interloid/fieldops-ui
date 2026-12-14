@@ -21,7 +21,7 @@ type AppLayoutProps = Readonly<{
 export function AppLayout({ children }: AppLayoutProps) {
     const { ready, bare } = useAuthGuard();
     useRoleGuard();
-    const { booting } = useBootstrapData();
+    useBootstrapData();
 
     // While a redirect is resolving (unauth → /login, or auth → home), show the
     // loader rather than protected content — previously a blank screen.
@@ -31,11 +31,6 @@ export function AppLayout({ children }: AppLayoutProps) {
 
     if (bare) {
         return <>{children}</>;
-    }
-
-    // The real startup wait: reference data loading after sign-in.
-    if (booting) {
-        return <PageLoader variant="screen" label="Loading your workspace" />;
     }
 
     return (

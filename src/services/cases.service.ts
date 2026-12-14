@@ -36,10 +36,18 @@ export type { CaseFormInput };
 
 /** Maps an API record to the frontend ServiceCase (numeric ids -> string, nulls -> undefined). */
 function fromApi(c: ServiceCaseApi): ServiceCase {
+    const resolvedCustomerName =
+        c.customer?.name ??
+        (c.customerId
+            ? useCustomersStore
+                  .getState()
+                  .items.find((cust) => cust.id === c.customerId)?.name
+            : undefined) ??
+        '';
     return {
         id: String(c.id),
         caseNo: c.caseNo,
-        customerName: c.customer?.name ?? '',
+        customerName: resolvedCustomerName,
         subject: c.subject,
         description: c.description,
         serviceType: c.serviceType as (typeof SERVICE_TYPES)[number],
@@ -72,10 +80,8 @@ export const casesService = {
             serviceType: input.serviceType,
             priority: input.priority,
             location: input.location,
-            customerId: customer ? Number(customer.id) : undefined,
-            preferredOperatorId: input.preferredOperator
-                ? Number(input.preferredOperator)
-                : undefined,
+            customerId: customer?.id ?? undefined,
+            preferredOperatorId: input.preferredOperator || undefined,
             status: 'New',
         });
         return fromApi(data);

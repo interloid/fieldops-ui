@@ -146,7 +146,7 @@ export function AssetDetailDialog({
                     </div>
 
                     {/* Place hierarchy */}
-                    <div className="rounded-xl border border-(--border) p-4">
+                    <div className="rounded-2xl bg-[color-mix(in_srgb,var(--text-secondary)_7%,var(--surface))] p-5">
                         <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-(--text-secondary)">
                             Installed Location
                         </p>
@@ -206,28 +206,30 @@ export function AssetDetailDialog({
                     </div>
 
                     {/* Specs */}
-                    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-                        <Spec label="Manufacturer" value={asset.manufacturer} />
-                        <Spec label="Model" value={asset.model} />
-                        <Spec label="Serial" value={asset.serial} />
-                        <Spec label="Warranty" value={asset.warranty} />
-                        <Spec label="Purchased" value={asset.purchaseDate} />
-                        <Spec label="Next Service" value={asset.nextServiceDate} />
+                    <div className="space-y-4 rounded-2xl bg-[color-mix(in_srgb,var(--text-secondary)_7%,var(--surface))] p-5">
+                        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                            <Spec label="Manufacturer" value={asset.manufacturer} />
+                            <Spec label="Model" value={asset.model} />
+                            <Spec label="Serial" value={asset.serial} />
+                            <Spec label="Warranty" value={asset.warranty} />
+                            <Spec label="Purchased" value={asset.purchaseDate} />
+                            <Spec label="Next Service" value={asset.nextServiceDate} />
+                        </div>
+
+                        {asset.notes && (
+                            <div>
+                                <p className="text-xs uppercase tracking-wide text-(--text-secondary)">
+                                    Notes
+                                </p>
+                                <p className="mt-1 text-sm text-(--text-primary)">
+                                    {asset.notes}
+                                </p>
+                            </div>
+                        )}
                     </div>
 
-                    {asset.notes && (
-                        <div>
-                            <p className="text-xs uppercase tracking-wide text-(--text-secondary)">
-                                Notes
-                            </p>
-                            <p className="mt-1 text-sm text-(--text-primary)">
-                                {asset.notes}
-                            </p>
-                        </div>
-                    )}
-
                     {/* Related work orders */}
-                    <div>
+                    <div className="rounded-2xl bg-[color-mix(in_srgb,var(--text-secondary)_7%,var(--surface))] p-5">
                         <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-(--text-secondary)">
                             Related Work Orders ({relatedOrders.length})
                         </p>
@@ -268,7 +270,7 @@ export function AssetDetailDialog({
                     </div>
 
                     {/* Equipment Documents & Manuals */}
-                    <div className="border-t border-(--border) pt-4">
+                    <div className="rounded-2xl bg-[color-mix(in_srgb,var(--text-secondary)_7%,var(--surface))] p-5">
                         <AttachmentsManager
                             entityType="asset"
                             entityId={asset.id}

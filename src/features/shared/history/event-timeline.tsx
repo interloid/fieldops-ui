@@ -34,18 +34,23 @@ export function formatEventTime(iso: string): string {
 export function EventTimeline({
     events,
     meta,
+    reverse = true,
+    dashed = true,
 }: Readonly<{
     events: HistoryEvent[];
     meta: Record<string, EventMeta>;
+    reverse?: boolean;
+    dashed?: boolean;
 }>) {
     if (events.length === 0) {
         return (
             <p className="text-sm text-(--text-secondary)">No history yet.</p>
         );
     }
+    const ordered = reverse ? [...events].reverse() : events;
     return (
         <ol className="space-y-4">
-            {events.map((e, i) => {
+            {ordered.map((e, i) => {
                 const m = meta[e.type] ?? {
                     icon: ClipboardList,
                     label: () => e.type,
@@ -57,8 +62,14 @@ export function EventTimeline({
                             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] text-primary">
                                 <Icon size={15} />
                             </div>
-                            {i < events.length - 1 && (
-                                <div className="mt-1 w-0.5 flex-1 bg-(--border)" />
+                            {i < ordered.length - 1 && (
+                                <div
+                                    className={
+                                        dashed
+                                            ? 'mt-1 w-0 flex-1 border-l-2 border-dashed border-(--border)'
+                                            : 'mt-1 w-0.5 flex-1 bg-(--border)'
+                                    }
+                                />
                             )}
                         </div>
                         <div className="pb-1">

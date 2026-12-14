@@ -166,9 +166,10 @@ function Timeline({ events }: Readonly<{ events: WorkOrderEvent[] }>) {
   if (events.length === 0) {
     return <p className="text-sm text-(--text-secondary)">No history yet.</p>;
   }
+  const ordered = [...events].reverse();
   return (
     <ol className="space-y-4">
-      {events.map((e, i) => {
+      {ordered.map((e, i) => {
         const meta = EVENT_META[e.type] ?? {
           icon: ClipboardList,
           label: () => e.type,
@@ -180,8 +181,8 @@ function Timeline({ events }: Readonly<{ events: WorkOrderEvent[] }>) {
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] text-primary">
                 <Icon size={15} />
               </div>
-              {i < events.length - 1 && (
-                <div className="mt-1 w-0.5 flex-1 bg-(--border)" />
+              {i < ordered.length - 1 && (
+                <div className="mt-1 w-0 flex-1 border-l-2 border-dashed border-(--border)" />
               )}
             </div>
             <div className="pb-1">
@@ -282,60 +283,62 @@ export function WorkOrderDetailDialog({
                 <Stepper status={detail.status} />
               </div>
 
-              {detail.description && (
-                <p className="text-sm text-(--text-secondary)">
-                  {detail.description}
-                </p>
-              )}
-
-              {/* Related entities */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <DetailRow
-                  icon={Building2}
-                  label="Customer"
-                  value={detail.customerName}
-                />
-                <DetailRow
-                  icon={MapPin}
-                  label="Location"
-                  value={
-                    detail.site?.name ??
-                    detail.location ??
-                    [detail.customerAddress, detail.customerCity]
-                      .filter(Boolean)
-                      .join(', ')
-                  }
-                />
-                <DetailRow
-                  icon={Users}
-                  label="Operator"
-                  value={detail.operatorName}
-                />
-                <DetailRow
-                  icon={UserCog}
-                  label="Dispatcher"
-                  value={detail.dispatcherName}
-                />
-              </div>
-
-              {detail.deliveryPoints.length > 0 && (
-                <div className="space-y-2">
-                  <p className="text-xs font-medium uppercase tracking-wide text-(--text-secondary)">
-                    Delivery locations
+              {/* Description & Related entities */}
+              <div className="space-y-4 rounded-2xl bg-[color-mix(in_srgb,var(--text-secondary)_7%,var(--surface))] p-5">
+                {detail.description && (
+                  <p className="text-sm text-(--text-secondary)">
+                    {detail.description}
                   </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {detail.deliveryPoints.map((dp, i) => (
-                      <span
-                        key={`${dp}-${i}`}
-                        className="inline-flex items-center gap-1 rounded-lg bg-surface-muted px-2.5 py-1 text-xs text-(--text-primary) shadow-xs"
-                      >
-                        <Navigation size={12} className="text-primary" />
-                        {dp}
-                      </span>
-                    ))}
-                  </div>
+                )}
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <DetailRow
+                    icon={Building2}
+                    label="Customer"
+                    value={detail.customerName}
+                  />
+                  <DetailRow
+                    icon={MapPin}
+                    label="Location"
+                    value={
+                      detail.site?.name ??
+                      detail.location ??
+                      [detail.customerAddress, detail.customerCity]
+                        .filter(Boolean)
+                        .join(', ')
+                    }
+                  />
+                  <DetailRow
+                    icon={Users}
+                    label="Operator"
+                    value={detail.operatorName}
+                  />
+                  <DetailRow
+                    icon={UserCog}
+                    label="Dispatcher"
+                    value={detail.dispatcherName}
+                  />
                 </div>
-              )}
+
+                {detail.deliveryPoints.length > 0 && (
+                  <div className="space-y-2">
+                    <p className="text-xs font-medium uppercase tracking-wide text-(--text-secondary)">
+                      Delivery locations
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {detail.deliveryPoints.map((dp, i) => (
+                        <span
+                          key={`${dp}-${i}`}
+                          className="inline-flex items-center gap-1 rounded-lg bg-surface px-2.5 py-1 text-xs text-(--text-primary) shadow-xs"
+                        >
+                          <Navigation size={12} className="text-primary" />
+                          {dp}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
 
               {/* Technician card */}
               <div className="rounded-2xl bg-[color-mix(in_srgb,var(--text-secondary)_7%,var(--surface))] p-4">

@@ -259,38 +259,40 @@ export function CaseDetailDialog({
                             )}
                         </div>
 
-                        <p className="text-sm text-(--text-secondary)">
-                            {detail.description}
-                        </p>
+                        <div className="space-y-4 rounded-2xl bg-[color-mix(in_srgb,var(--text-secondary)_7%,var(--surface))] p-5">
+                            <p className="text-sm text-(--text-secondary)">
+                                {detail.description}
+                            </p>
 
-                        <div className="grid grid-cols-2 gap-4">
-                            <Field label="Customer" value={detail.customerName} />
-                            <Field label="Service type" value={detail.serviceType} />
-                            <div className="col-span-2 flex items-start gap-2">
-                                <MapPin
-                                    size={16}
-                                    className="mt-0.5 shrink-0 text-(--text-secondary)"
-                                />
-                                <Field label="Location" value={detail.location} />
-                            </div>
-                            <Field label="Operator" value={detail.operatorName ?? 'Not available'} />
-                            <div>
-                                <p className="text-xs text-(--text-secondary)">
-                                    Work order
-                                </p>
-                                {detail.workOrderNo? (
-                                    <p className="flex items-center gap-1 text-sm font-medium">
-                                        {detail.workOrderNo}
+                            <div className="grid grid-cols-2 gap-4">
+                                <Field label="Customer" value={detail.customerName} />
+                                <Field label="Service type" value={detail.serviceType} />
+                                <div className="col-span-2 flex items-start gap-2">
+                                    <MapPin
+                                        size={16}
+                                        className="mt-0.5 shrink-0 text-(--text-secondary)"
+                                    />
+                                    <Field label="Location" value={detail.location} />
+                                </div>
+                                <Field label="Operator" value={detail.operatorName ?? 'Not available'} />
+                                <div>
+                                    <p className="text-xs text-(--text-secondary)">
+                                        Work order
                                     </p>
-                                ) : (
-                                    <p className="text-sm font-medium text-(--text-primary)">
-                                       Not available 
-                                    </p>
-                                )}
+                                    {detail.workOrderNo ? (
+                                        <p className="flex items-center gap-1 text-sm font-medium">
+                                            {detail.workOrderNo}
+                                        </p>
+                                    ) : (
+                                        <p className="text-sm font-medium text-(--text-primary)">
+                                            Not available
+                                        </p>
+                                    )}
+                                </div>
                             </div>
                         </div>
 
-                        <div className="border-t border-(--border-subtle) pt-4">
+                        <div className="rounded-2xl bg-[color-mix(in_srgb,var(--text-secondary)_7%,var(--surface))] p-5">
                             <AttachmentsManager
                                 entityType="case"
                                 entityId={detail.id}
@@ -298,11 +300,16 @@ export function CaseDetailDialog({
                             />
                         </div>
 
-                        <div className="border-t border-(--border-subtle) pt-4">
+                        <div className="rounded-2xl bg-[color-mix(in_srgb,var(--text-secondary)_7%,var(--surface))] p-5">
                             <h3 className="mb-3 text-sm font-semibold text-(--text-primary)">
                                 History
                             </h3>
-                            <EventTimeline events={detail.events} meta={EVENT_META} />
+                            <EventTimeline
+                                events={detail.events}
+                                meta={EVENT_META}
+                                reverse
+                                dashed
+                            />
                         </div>
                     </div>
                 )}

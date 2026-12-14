@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
 import {
     ArrowRightCircle,
@@ -51,6 +51,7 @@ import {
     type WorkOrderPriority,
 } from '@/features/work-orders/data/work-orders';
 import { useMounted } from '@/hooks/use-mounted';
+import { useCasesStore } from '@/store/cases-store';
 import { useCustomersStore } from '@/store/customers-store';
 import { useTechniciansStore } from '@/store/technicians-store';
 import { useWorkOrdersStore } from '@/store/work-orders-store';
@@ -79,11 +80,49 @@ const PRIORITY_VARIANT: Record<WorkOrderPriority, BadgeVariant> = {
 
 export function ServiceRequestsView() {
     const mounted = useMounted();
-    const requests = useServiceRequestsStore((s) => s.items);
+    const localRequests = useServiceRequestsStore((s) => s.items);
     const createRequest = useServiceRequestsStore((s) => s.createRequest);
     const updateStatus = useServiceRequestsStore((s) => s.updateStatus);
     const convertToWorkOrder = useServiceRequestsStore((s) => s.convertToWorkOrder);
     const removeRequest = useServiceRequestsStore((s) => s.removeRequest);
+
+    const cases = useCasesStore((s) => s.items);
+    const casesHydrated = useCasesStore((s) => s.hydrated);
+    const fetchCases = useCasesStore((s) => s.fetch);
+    const addCase = useCasesStore((s) => s.add);
+
+    useEffect(() => {
+        if (!casesHydrated) void fetchCases();
+    }, [casesHydrated, fetchCases]);
+
+    const requests = useMemo<ServiceRequestRecord[]>(() => {
+        const statusMap: Record<string, RequestStatus> = {
+            New: 'New',
+            'In Review': 'Triaging',
+            Converted: 'Converted',
+            Rejected: 'Declined',
+        };
+        const apiRequests: ServiceRequestRecord[] = cases.map((c) => ({
+            id: c.id,
+            requestNo: c.caseNo,
+            customer: c.customerName || 'Customer',
+            site: c.location || 'Primary Site',
+            subject: c.subject,
+            description: c.description,
+            channel: 'Customer Portal',
+            serviceType: c.serviceType,
+            priority: c.priority,
+            status: statusMap[c.status] ?? 'New',
+            requestedBy: c.customerName || 'Customer',
+            linkedWorkOrderNo: c.workOrderNo,
+            createdAt: c.createdAt,
+        }));
+        const apiNos = new Set(apiRequests.map((r) => r.requestNo));
+        return [
+            ...apiRequests,
+            ...localRequests.filter((r) => !apiNos.has(r.requestNo)),
+        ];
+    }, [cases, localRequests]);
 
     const storeCustomers = useCustomersStore((s) => s.items);
     const customers = storeCustomers.length > 0 ? storeCustomers : customerSeed;
@@ -266,20 +305,33 @@ export function ServiceRequestsView() {
         [technicians],
     );
 
-    const handleCreate = (e: React.FormEvent) => {
+    const handleCreate = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!form.subject.trim()) return;
-        createRequest({
-            customer: form.customer,
-            site: form.site.trim() || 'Primary Site',
-            assetName: form.assetName.trim() || undefined,
-            subject: form.subject.trim(),
-            description: form.description.trim() || 'Submitted via triage queue',
-            channel: form.channel,
-            serviceType: form.serviceType,
-            priority: form.priority,
-            requestedBy: form.requestedBy.trim() || 'Site Contact',
-        });
+        const subject = form.subject.trim();
+        const description = form.description.trim() || 'Submitted via triage queue';
+        const location = form.site.trim() || 'Primary Site';
+        try {
+            await addCase(form.customer, {
+                subject,
+                description,
+                serviceType: form.serviceType,
+                priority: form.priority,
+                location,
+            });
+        } catch {
+            createRequest({
+                customer: form.customer,
+                site: location,
+                assetName: form.assetName.trim() || undefined,
+                subject,
+                description,
+                channel: form.channel,
+                serviceType: form.serviceType,
+                priority: form.priority,
+                requestedBy: form.requestedBy.trim() || 'Site Contact',
+            });
+        }
         toast.success('Service request logged', { description: 'Added to inbound triage queue.' });
         setForm((f) => ({ ...f, subject: '', description: '', assetName: '', requestedBy: '' }));
         setOpenCreate(false);
@@ -497,53 +549,119 @@ export function ServiceRequestsView() {
                     if (!open) setSelected(null);
                 }}
             >
-                <DrawerContent>
+                <DrawerContent className="max-w-xl sm:max-w-2xl">
                     {selected && (
                         <>
                             <DrawerHeader>
-                                <DrawerTitle>{selected.requestNo}</DrawerTitle>
-                                <DrawerDescription>
-                                    {selected.customer} · {selected.site}
-                                </DrawerDescription>
-                            </DrawerHeader>
-                            <DrawerBody className="space-y-4">
-                                <div className="flex flex-wrap items-center gap-2">
+                                <div className="flex flex-wrap items-center gap-2 pr-8">
+                                    <DrawerTitle>Case {selected.requestNo}</DrawerTitle>
                                     <Badge variant={STATUS_VARIANT[selected.status]}>
                                         {selected.status}
                                     </Badge>
                                     <Badge variant={PRIORITY_VARIANT[selected.priority]}>
-                                        {selected.priority} Priority
+                                        {selected.priority}
                                     </Badge>
                                     <Badge variant="neutral">{selected.channel}</Badge>
                                 </div>
+                                <DrawerDescription>
+                                    {selected.subject}
+                                </DrawerDescription>
+                            </DrawerHeader>
+                            <DrawerBody className="space-y-5">
+                                <div className="rounded-2xl bg-[color-mix(in_srgb,var(--text-secondary)_7%,var(--surface))] p-5">
+                                    <div className="flex items-center">
+                                        {(['New', 'Triaging', 'Converted'] as const).map((step, i) => {
+                                            const activeIdx =
+                                                selected.status === 'Converted'
+                                                    ? 2
+                                                    : selected.status === 'Triaging' || selected.status === 'Approved'
+                                                      ? 1
+                                                      : 0;
+                                            const rejected = selected.status === 'Declined';
+                                            const done = !rejected && i < activeIdx;
+                                            const current = !rejected && i === activeIdx;
+                                            return (
+                                                <div key={step} className="flex flex-1 items-center last:flex-none">
+                                                    <div className="flex flex-col items-center gap-1.5">
+                                                        <div
+                                                            className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold transition-colors ${
+                                                                done
+                                                                    ? 'bg-primary text-white'
+                                                                    : current
+                                                                      ? 'bg-primary text-white ring-4 ring-(--primary-soft)'
+                                                                      : 'bg-(--surface-muted) text-(--text-secondary)'
+                                                            }`}
+                                                        >
+                                                            {i + 1}
+                                                        </div>
+                                                        <span
+                                                            className={`text-xs font-medium ${
+                                                                done || current ? 'text-primary' : 'text-(--text-secondary)'
+                                                            }`}
+                                                        >
+                                                            {step}
+                                                        </span>
+                                                    </div>
+                                                    {i < 2 && (
+                                                        <div
+                                                            className={`-mt-5 h-1.5 flex-1 ${
+                                                                !rejected && i < activeIdx ? 'bg-primary' : 'bg-(--surface-muted)'
+                                                            }`}
+                                                        />
+                                                    )}
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                    {selected.status === 'Declined' && (
+                                        <p className="mt-3 text-center text-sm font-medium text-danger">
+                                            This request was declined.
+                                        </p>
+                                    )}
+                                </div>
 
-                                <div className="rounded-xl border border-(--border-subtle) p-4 space-y-2">
-                                    <h4 className="font-semibold text-(--text-primary)">
-                                        {selected.subject}
-                                    </h4>
+                                <div className="space-y-4 rounded-2xl bg-[color-mix(in_srgb,var(--text-secondary)_7%,var(--surface))] p-5">
                                     <p className="text-sm text-(--text-secondary)">
                                         {selected.description}
                                     </p>
-                                    <div className="pt-2 text-xs text-(--text-muted)">
-                                        Reported by {selected.requestedBy} · {selected.createdAt}
-                                        {selected.assetName ? ` · Asset: ${selected.assetName}` : ''}
+                                    <div className="grid grid-cols-2 gap-4 text-sm">
+                                        <div>
+                                            <p className="text-xs text-(--text-secondary)">Customer</p>
+                                            <p className="font-medium text-(--text-primary)">{selected.customer}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs text-(--text-secondary)">Service type</p>
+                                            <p className="font-medium text-(--text-primary)">{selected.serviceType}</p>
+                                        </div>
+                                        <div className="col-span-2">
+                                            <p className="text-xs text-(--text-secondary)">Location</p>
+                                            <p className="font-medium text-(--text-primary)">{selected.site}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs text-(--text-secondary)">Reported by</p>
+                                            <p className="font-medium text-(--text-primary)">
+                                                {selected.requestedBy} · {selected.createdAt}
+                                            </p>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs text-(--text-secondary)">Work order</p>
+                                            <p className="font-medium text-(--text-primary)">
+                                                {selected.linkedWorkOrderNo ?? 'Not available'}
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
 
-                                <FormField label="Triage Assessment Notes">
-                                    <Textarea
-                                        rows={3}
-                                        value={triageNote}
-                                        onChange={(e) => setTriageNote(e.target.value)}
-                                        placeholder="Document entitlement check, severity justification, or parts needed..."
-                                    />
-                                </FormField>
-
-                                {selected.linkedWorkOrderNo && (
-                                    <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-                                        Linked Work Order: <span className="font-mono">{selected.linkedWorkOrderNo}</span>
-                                    </div>
-                                )}
+                                <div className="rounded-2xl bg-[color-mix(in_srgb,var(--text-secondary)_7%,var(--surface))] p-5">
+                                    <FormField label="Triage Assessment Notes">
+                                        <Textarea
+                                            rows={3}
+                                            value={triageNote}
+                                            onChange={(e) => setTriageNote(e.target.value)}
+                                            placeholder="Document entitlement check, severity justification, or parts needed..."
+                                        />
+                                    </FormField>
+                                </div>
                             </DrawerBody>
                             <DrawerFooter className="flex flex-wrap items-center justify-between gap-2">
                                 <ConfirmDialog

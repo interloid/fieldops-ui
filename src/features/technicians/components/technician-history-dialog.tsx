@@ -82,7 +82,9 @@ export function TechnicianHistoryDialog({
                     )}
                     {error && <p className="text-sm text-danger">{error}</p>}
                     {events && !loading && (
-                        <EventTimeline events={events} meta={EVENT_META} />
+                        <div className="rounded-2xl bg-[color-mix(in_srgb,var(--text-secondary)_7%,var(--surface))] p-5">
+                            <EventTimeline events={events} meta={EVENT_META} />
+                        </div>
                     )}
                 </DrawerBody>
             </DrawerContent>

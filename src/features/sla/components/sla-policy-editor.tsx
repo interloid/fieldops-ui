@@ -493,12 +493,13 @@ export function SlaPolicyEditor() {
                       variant="outline"
                       size="sm"
                       className="w-full justify-between"
+                      leftIcon={<Users size={14} />}
+                      rightIcon={ <ChevronDown size={14} />}
                     >
                       <span className="flex items-center gap-2">
-                        <Users size={14} />
+                        
                         Select Customers ({policy.selectedCustomers.length})
                       </span>
-                      <ChevronDown size={14} />
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent className="w-72 p-2" align="start">
